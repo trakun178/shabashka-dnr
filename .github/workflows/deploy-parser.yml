@@ -29,6 +29,6 @@ jobs:
         with:
           host: ${{ secrets.PARSER_HOST }}
           port: 4443
-          username: shabashka
+          username: root
           key: ${{ secrets.PARSER_SSH_KEY }}
           script: /opt/shabashka/venv/bin/pip install -q -r /opt/shabashka/parser/requirements.txt
