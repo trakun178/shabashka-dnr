@@ -1,0 +1,30 @@
+name: Deploy Parser
+on:
+  push:
+    branches: [main]
+    paths:
+      - "parser/**"
+      - ".github/workflows/deploy-parser.yml"
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync parser code to server
+        uses: burnett01/rsync-deployments@7.0.1
+        with:
+          switches: -az --delete
+          path: parser/
+          remote_path: /opt/shabashka/parser/
+          remote_host: ${{ secrets.PARSER_HOST }} # 147.45.210.123
+          remote_user: shabashka
+          remote_key: ${{ secrets.PARSER_SSH_KEY }}
+      - name: Install deps in venv (idempotent)
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.PARSER_HOST }}
+          username: shabashka
+          key: ${{ secrets.PARSER_SSH_KEY }}
+          script: |
+            /opt/shabashka/venv/bin/pip install -q -r /opt/shabashka/parser/requirements.txt
