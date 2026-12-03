@@ -22,13 +22,13 @@ jobs:
           remote_path: /opt/shabashka/parser/
           remote_host: ${{ secrets.PARSER_HOST }}
           remote_port: 4443
-          remote_user: root
+          remote_user: shabashka
           remote_key: ${{ secrets.PARSER_SSH_KEY }}
       - name: Install deps in venv (idempotent)
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.PARSER_HOST }}
           port: 4443
-          username: root
+          username: shabashka
           key: ${{ secrets.PARSER_SSH_KEY }}
           script: /opt/shabashka/venv/bin/pip install -q -r /opt/shabashka/parser/requirements.txt
